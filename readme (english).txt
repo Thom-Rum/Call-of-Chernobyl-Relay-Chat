@@ -1,11 +1,11 @@
 --| Call of Chernobyl Relay Chat
---| Version 0.11.0
+--| Version 0.12.0
 --| By Thom-Rum
 --| https://github.com/Thom-Rum/Call-Of-Chernobyl-Relay-Chat/
 
 
 An integrated chat client for Call of Chernobyl 1.4.12 or later, with any and all addons.
-.NET and Nuget packages have been uplifted, and Gamesurge IRC is now used.
+.NET and Nuget packages have been uplifted, and IRC4Fun is now used.
 Bug reports and suggestions should be raised in the Github Repository under issues.
 
 Original work was done by TKGP, and all credit and glory goes to them. Uplift to newer dotnet and nuget versions was done by Thom-Rum.
@@ -29,6 +29,8 @@ The release builds are self-contained and do not require a separate .NET runtime
 
 Run Chernobyl Relay Chat.exe; the application must be running for in-game chat to work, and you can use it as a standalone client as well.
 On Linux, make Chernobyl Relay Chat executable and run it.
+New English users default to #cocrc_english; #cocrc_thezone remains selectable, and existing saved channel selections are preserved.
+CRC tries TLS on port 6697, but currently does not validate the server certificate and may fall back to unencrypted port 6667.
 After connecting, click the Options button to change your name and other settings, then launch CoC.
 Once playing, press Enter (by default) to bring up the chat interface and Enter again to send your message, or Escape to close without sending.
 You may use text commands from the game or client by starting with a /. Use /commands to see all available commands.

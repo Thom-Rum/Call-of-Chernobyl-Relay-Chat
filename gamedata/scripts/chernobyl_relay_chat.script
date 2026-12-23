@@ -261,13 +261,23 @@ function ChatBox:UpdateMessages()
 		self:DetachChild(message)
 	end
 	self.messages = {}
-	for index, messageData in ipairs(messageLog) do
+	local bottom = self.editBox:GetWndPos().y
+	for index = #messageLog, 1, -1 do
+		local messageData = messageLog[index]
 		local message = self.xml:InitStatic("message", self)
-		local newPos = vector2():set(0, 768 - 100 - (#messageLog - index) * message:GetHeight())
-		message:SetWndPos(newPos)
 		self.xml:InitStatic("message:icon", message):InitTexture(messageData.icon)
-		self.xml:InitStatic("message:title", message):TextControl():SetText(messageData.title)
-		self.xml:InitStatic("message:message_text", message):TextControl():SetText(messageData.text)
+		local title = self.xml:InitStatic("message:title", message)
+		title:TextControl():SetText(messageData.title)
+		title:AdjustHeightToText()
+		local text = self.xml:InitStatic("message:message_text", message)
+		text:TextControl():SetText(messageData.text)
+		text:AdjustHeightToText()
+		local textPos = text:GetWndPos()
+		text:SetWndPos(vector2():set(textPos.x, title:GetWndPos().y + title:GetHeight() + 4))
+		local height = math.max(message:GetHeight(), text:GetWndPos().y + text:GetHeight() + 4)
+		message:SetWndSize(vector2():set(message:GetWidth(), height))
+		bottom = bottom - message:GetHeight()
+		message:SetWndPos(vector2():set(0, bottom))
 		table.insert(self.messages, message)
 	end
 end

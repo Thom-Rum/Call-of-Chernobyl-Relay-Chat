@@ -7,9 +7,7 @@ namespace Chernobyl_Relay_Chat
 {
     class CRCOptions
     {
-        //irc.gamesurge.net
-        //irc.slashnet.org
-        public const string Server = "irc.gamesurge.net";
+        public const string Server = "irc.irc4fun.net";
         public static readonly string InPath = Path.Combine("..", "gamedata", "configs", "crc_input.txt");
         public static readonly string OutPath = Path.Combine("..", "gamedata", "configs", "crc_output.txt");
 

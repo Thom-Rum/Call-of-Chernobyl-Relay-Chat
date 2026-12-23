@@ -24,6 +24,7 @@
                     <TextBlock Name="labelChannel" Margin="0,8,0,0">Channel</TextBlock>
                     <ComboBox Name="comboBoxChannel" HorizontalAlignment="Stretch">
                         <ComboBoxItem>#cocrc_english</ComboBoxItem>
+                        <ComboBoxItem>#cocrc_thezone</ComboBoxItem>
                         <ComboBoxItem>#cocrc_english_rp</ComboBoxItem>
                         <ComboBoxItem>#cocrc_slavik</ComboBoxItem>
                     </ComboBox>

@@ -20,6 +20,8 @@ The CI-published builds are self-contained and do not require a separate .NET ru
 # Usage
 Run Chernobyl Relay Chat.exe; the application must be running for in-game chat to work.  
 On Linux, make `Chernobyl Relay Chat` executable and run it.
+CRC connects to IRC4Fun. New English users default to `#cocrc_english`; `#cocrc_thezone` remains selectable, and existing saved channel selections are preserved.
+CRC tries TLS on port 6697, but currently does not validate the server certificate and may fall back to unencrypted port 6667.
 After connecting, click the Options button to change your name and other settings, then launch CoC.  
 Once playing, press Enter (by default) to bring up the chat interface and Enter again to send your message, or Escape to close without sending.  
 You may use text commands from the game or client by starting with a /. Use /commands to see all available commands.  
@@ -41,6 +43,7 @@ Settings are stored in `ChernobylRelayChat/settings.json` under the user's appli
 CRC checks for a newer release when connecting and displays a message in the chat if one is available.
 To test the release check, run `dotnet run --project "tests/CRCReleaseChecker.Tests"`.
 To test the interface, run `dotnet run --project "tests/CRCUi.Tests"`.
+To test the in-game chat layout, run `lua tests\game_chat_layout.lua` from the repository root with Lua 5.1 or LuaJIT installed.
 To test IRC locally, run `dotnet run --project "tests/CRCIrc.Tests"`. Disconnect cleanup currently fails because SmartIrc4net uses `Thread.Abort`, which is not supported on .NET 10. The application may close when the IRC connection is lost; restart CRC if this happens.
 
 # Credits

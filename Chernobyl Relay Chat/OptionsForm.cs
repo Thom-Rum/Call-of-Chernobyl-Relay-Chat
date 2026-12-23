@@ -132,11 +132,11 @@ namespace Chernobyl_Relay_Chat
 
         private readonly Dictionary<string, int> channelToIndex = new()
         {
-            ["#cocrc_english"] = 0, ["#cocrc_english_rp"] = 1, ["#cocrc_slavik"] = 2,
+            ["#cocrc_english"] = 0, ["#cocrc_thezone"] = 1, ["#cocrc_english_rp"] = 2, ["#cocrc_slavik"] = 3,
         };
         private readonly Dictionary<int, string> indexToChannel = new()
         {
-            [0] = "#cocrc_english", [1] = "#cocrc_english_rp", [2] = "#cocrc_slavik",
+            [0] = "#cocrc_english", [1] = "#cocrc_thezone", [2] = "#cocrc_english_rp", [3] = "#cocrc_slavik",
         };
 
         private readonly Dictionary<string, int> factionToIndex = new()

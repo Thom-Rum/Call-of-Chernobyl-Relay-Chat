@@ -46,6 +46,11 @@ if (chat.Inlines == null || !chat.Inlines.OfType<Run>().Any(run => run.Text == "
 var options = new OptionsForm();
 options.Show(main);
 Dispatcher.UIThread.RunJobs();
+var channels = Required<ComboBox>(options, "comboBoxChannel");
+if (channels.SelectedItem is not ComboBoxItem defaultChannel || (string?)defaultChannel.Content != "#cocrc_english")
+    throw new Exception("English should be the default channel.");
+if (!channels.Items.OfType<ComboBoxItem>().Any(item => (string?)item.Content == "#cocrc_thezone"))
+    throw new Exception("The Zone should remain an optional channel.");
 var autoFaction = Required<RadioButton>(options, "radioButtonFactionAuto");
 var manualFaction = Required<RadioButton>(options, "radioButtonFactionManual");
 var factions = Required<ComboBox>(options, "comboBoxFaction");
